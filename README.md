@@ -71,4 +71,14 @@ EasyTier 默认监听 `11010` 的 UDP/TCP、`11011` 的 WS 和 `11012` 的 WSS�
 
 `npm test` 覆盖配置兼容、终端 HTTP/WebSocket 鉴权、真实 PTY、SSH 登录和本地子进程管理。GitHub Actions 通过测试后构建、验证并发布 Docker 镜像。
 
+## Enzonic 上的 Komari 探针
+
+在 Enzonic 的 **Install command** 填 `npm run enzonic-install`。它安装 npm 依赖，并在构建时将 Linux AMD64 的探针放到 `bin/komari-agent`。
+
+在 **Environment** 中用现有的 `KOMARI` 启动探针，替换面板地址和令牌后重新部署。
+
+```bash
+exec /var/task/bin/komari-agent -e 'Komari 面板地址' -t '探针令牌'
+```
+
 更多用法见 [HYP2P 客户端与 Realm](docs/hyp2p-client.md) 和 [平台运行要点](docs/pitfalls.md)。
