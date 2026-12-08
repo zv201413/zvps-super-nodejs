@@ -1,0 +1,28 @@
+#!/usr/bin/env node
+import { readFile } from 'node:fs/promises';
+
+function usage(bytes, divisor) {
+  const hundredths = (bytes * 100n + divisor / 2n) / divisor;
+  return `${hundredths / 100n}.${String(hundredths % 100n).padStart(2, '0')}`;
+}
+
+try {
+  const lines = (await readFile('/proc/net/dev', 'utf8')).split('\n').slice(2).filter((line) => line.includes(':'));
+  const interfaces = new Map(lines.map((line) => {
+    const [name, stats] = line.split(':', 2);
+    return [name.trim(), stats.trim().split(/\s+/)];
+  }));
+  const iface = process.argv[2] || process.env.GB_IFACE || (
+    interfaces.has('eth0') ? 'eth0' : [...interfaces.keys()].find((name) => name !== 'lo')
+  );
+  const stats = interfaces.get(iface);
+  if (!stats) throw new Error('未找到该网卡');
+  const rx = BigInt(stats[0]);
+  const tx = BigInt(stats[8]);
+  const mb = 1024n ** 2n;
+  const gb = 1024n ** 3n;
+  console.log(`${iface}  RX ${usage(rx, mb)} MB (${usage(rx, gb)} GB) | TX ${usage(tx, mb)} MB (${usage(tx, gb)} GB)`);
+} catch (error) {
+  console.error(`[gb] ${error.code ?? error.message}`);
+  process.exitCode = 1;
+}

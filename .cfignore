@@ -1,0 +1,10 @@
+.git
+.github
+.env
+.zvps
+node_modules
+_Archive
+_Notebook
+__pycache__
+manifest.yaml
+*.log

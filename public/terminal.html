@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZVPS-Super 终端</title>
+  <link rel="stylesheet" href="./xterm.css">
+  <style>
+    body { margin: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column; background: #11151d; color: #d4dbea; font: 14px system-ui, sans-serif; }
+    header { display: flex; align-items: center; justify-content: space-between; min-height: 40px; padding: 0 14px; border-bottom: 1px solid #313a4c; }
+    #screen { flex: 1; min-height: 0; padding: 10px 8px 8px; }
+  </style>
+  <script defer src="./xterm.js"></script>
+  <script defer src="./addon-fit.js"></script>
+  <script defer src="./terminal.js"></script>
+</head>
+<body>
+  <header><strong>ZVPS-Super</strong><span id="status" role="status">正在连接</span></header>
+  <main id="screen" aria-label="终端"></main>
+</body>
+</html>
