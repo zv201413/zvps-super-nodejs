@@ -39,7 +39,7 @@ jobs:
           docker run -d --name zvps-node-ci -p 127.0.0.1::7681 -e GB=true zvps-node:ci
           trap 'docker logs zvps-node-ci; docker rm -f zvps-node-ci' EXIT
           port=$(docker port zvps-node-ci 7681/tcp)
-          curl -fsS --retry 10 --retry-connrefused --retry-delay 1 "http://$port/healthz"
+          curl -fsS --retry 12 --retry-all-errors --retry-delay 1 --max-time 3 "http://$port/healthz"
           for attempt in {1..10}; do
             if docker exec zvps-node-ci ssh-keyscan -T 2 -p 22 127.0.0.1; then break; fi
             if [ "$attempt" = 10 ]; then exit 1; fi
